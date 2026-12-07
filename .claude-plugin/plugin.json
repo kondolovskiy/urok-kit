@@ -1,0 +1,21 @@
+{
+  "name": "urok-kit",
+  "displayName": "Урок-кіт: підготовка уроків з незалежною перевіркою",
+  "version": "0.2.0",
+  "description": "Сесії під кожен предмет (КТП, стайлгайд, підручник або веб-довідник, пам'ять по класах) і конвеєр підготовки уроку: агент теорії, агент завдань, незалежний агент-перевіряльник.",
+  "author": {
+    "name": "Viktor Kondolovskyi",
+    "url": "https://kondolovskyi.dev"
+  },
+  "license": "MIT",
+  "keywords": [
+    "education",
+    "teachers",
+    "ukraine",
+    "lesson-planning",
+    "google-classroom",
+    "нуш"
+  ],
+  "homepage": "https://github.com/kondolovskyi/urok-kit",
+  "repository": "https://github.com/kondolovskyi/urok-kit"
+}

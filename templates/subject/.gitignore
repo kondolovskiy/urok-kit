@@ -1,0 +1,9 @@
+# Підручники захищені авторським правом — не публікуємо
+textbooks/*.pdf
+textbooks/*.djvu
+textbooks/*.epub
+
+# Системне
+.DS_Store
+Thumbs.db
+~$*

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "urok-kit",
+  "version": "0.2.0",
+  "description": "Сесії під кожен предмет (КТП, стайлгайд, підручник або веб-довідник, пам'ять по класах) і конвеєр підготовки уроку: агент теорії, агент завдань, незалежний агент-перевіряльник.",
+  "author": {
+    "name": "Viktor Kondolovskyi",
+    "url": "https://kondolovskyi.dev"
+  },
+  "homepage": "https://github.com/kondolovskyi/urok-kit",
+  "repository": "https://github.com/kondolovskyi/urok-kit",
+  "license": "MIT",
+  "keywords": [
+    "education",
+    "teachers",
+    "ukraine",
+    "lesson-planning",
+    "google-classroom",
+    "нуш"
+  ]
+}
