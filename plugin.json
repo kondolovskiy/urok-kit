@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "urok-kit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Сесії під кожен предмет (КТП, стайлгайд, підручник або веб-довідник, пам'ять по класах) і конвеєр підготовки уроку: агент теорії, агент завдань, незалежний агент-перевіряльник.",
   "author": {
     "name": "Viktor Kondolovskyi",

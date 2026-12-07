@@ -140,6 +140,39 @@ def _():
         assert s in out, (s, out)
 
 
+@case("check_lesson: урок без Classroom — Завдання.md і роздатка; витік відповіді в роздатці")
+def _():
+    import docx
+    d = tmp / "lessons" / "7" / "Урок 03 - Клітина"
+    d.mkdir(parents=True)
+    (d / "Бриф.md").write_text("# Бриф", encoding="utf-8")
+    (d / "Джерела.md").write_text("| № | Т | Де | Дж |\n|---|---|---|---|\n| 1 | x | y | z |\n", encoding="utf-8")
+    (d / "Відповіді (для вчителя).txt").write_text("1) ядро", encoding="utf-8")
+    (d / "Конспект.md").write_text("# План", encoding="utf-8")
+    (d / "Завдання.md").write_text(
+        "## Завдання на урок\n\n**Завдання 1 (3 бали).** Підпиши частини клітини (на роздатці).\n"
+        "- Завдання 2 (2 бали). Усно: чим рослинна клітина відрізняється?\n\nРазом: 5 балів.\n", encoding="utf-8")
+    h = docx.Document()
+    h.add_paragraph("Прізвище, ім'я ____ Клас ____")
+    h.add_paragraph("Завдання 1 (3 бали). Підпиши частини клітини.")
+    h.add_paragraph("Відповідь: ______________")
+    h.add_paragraph("Разом: 3 бали.")
+    h.save(d / "Роздатка.docx")
+    out = run(S / "check_lesson.py", d)
+    assert "Завдання.md: 2 завдань, разом 5 балів — сходиться" in out, out
+    assert "Технічна перевірка пройдена" in out and "немає файлу завдань" not in out, out
+
+    h.add_paragraph("Відповідь: ядро, цитоплазма, мембрана")
+    h.save(d / "Роздатка.docx")
+    out = run(S / "check_lesson.py", d, expect=1)
+    assert "у роздатці є відповідь" in out, out
+
+    (d / "Роздатка.docx").unlink()
+    (d / "Завдання.md").unlink()
+    out = run(S / "check_lesson.py", d)
+    assert "немає файлу завдань для учнів" in out, out
+
+
 @case("extract_text: xlsx показує формули і pdf попереджає про скан")
 def _():
     out = run(S / "extract_text.py", tmp / "lessons" / "10-А" / "Урок 05 - Посилання" / "Стартова таблиця.xlsx")

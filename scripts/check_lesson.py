@@ -11,7 +11,9 @@
 - .html не підтягує зовнішніх ресурсів (скрипти, стилі, шрифти, картинки з мережі) і не використовує localStorage;
 - .xlsx/.docx відкриваються;
 - у Джерела.md є таблиця; рахує рядки «ПЕРЕВІРИТИ»;
-- у завданні Classroom сума балів за завданнями збігається з «Разом».
+- у файлах завдань (Завдання Classroom.txt, Завдання.md, Роздатка.docx/.md) сума балів збігається з «Разом»;
+- у роздатці немає заповнених відповідей («Відповідь: 42»; порожнє «Відповідь: ____» — можна);
+- попереджає, якщо немає жодного файлу завдань для учнів.
 Код виходу 1, якщо є ПОМИЛКИ (попередження не впливають).
 """
 import re
@@ -34,7 +36,7 @@ def check_txt(p):
 
 def check_points(p, t):
     # «Завдання N (5 балів)» / «(5 б.)» / «— 5 балів»
-    per = re.findall(r"^\s*Завдання\s+\d+[^\n]*?(\d+)\s*(?:бал|б\.)", t, re.M | re.I)
+    per = re.findall(r"^[\s#*>_-]*Завдання\s+\d+[^\n]*?(\d+)\s*(?:бал|б\.)", t, re.M | re.I)
     total = re.search(r"Разом[^\d\n]*(\d+)", t, re.I)
     if per and total:
         s = sum(int(x) for x in per)
@@ -44,6 +46,15 @@ def check_points(p, t):
             info.append(f"{p.name}: {len(per)} завдань, разом {s} балів — сходиться")
     elif per or total:
         warns.append(f"{p.name}: не вдалося автоматично звірити бали (перевір вручну)")
+
+
+def check_handout(p, t):
+    # «Відповідь: ______» — місце для учня, це нормально; «Відповідь: 42» — витік.
+    leak = re.search(r"^[\s#*>_-]*(Відповід[ьі]|Ключ(?: відповідей)?|Розв['’]язо?к)\s*:\s*(?![\s_.…]*$)\S",
+                     t, re.M | re.I)
+    if leak:
+        errors.append(f"{p.name}: схоже, у роздатці є відповідь чи розв'язок («{leak.group(0).strip()[:40]}») — учні їх побачать")
+    check_points(p, t)
 
 
 def check_pptx(p):
@@ -111,9 +122,24 @@ def main():
         elif ext == ".docx":
             try:
                 import docx
-                docx.Document(str(p))
+                doc = docx.Document(str(p))
             except Exception as e:
                 errors.append(f"{p.name}: не відкривається ({e})")
+                continue
+            if p.name.startswith("Роздатка"):
+                parts = [x.text for x in doc.paragraphs]
+                for tb in doc.tables:
+                    parts += [c.text for r in tb.rows for c in r.cells]
+                check_handout(p, "\n".join(parts))
+        elif ext == ".md" and p.name.startswith(("Завдання", "Роздатка")):
+            t = p.read_text(encoding="utf-8", errors="replace")
+            if p.name.startswith("Роздатка"):
+                check_handout(p, t)
+            else:
+                check_points(p, t)
+
+    if not any(n.startswith(("Завдання", "Роздатка")) for n in names):
+        warns.append("немає файлу завдань для учнів (Завдання Classroom.txt / Завдання.md / Роздатка)")
 
     src = d / "Джерела.md"
     if src.exists():
