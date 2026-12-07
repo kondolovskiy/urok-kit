@@ -66,21 +66,21 @@
 ### Claude Code
 
 ```
-/plugin marketplace add kondolovskyi/urok-kit
+/plugin marketplace add kondolovskiy/urok-kit
 /plugin install urok-kit@urok-kit
 ```
 
 Або з терміналу:
 
 ```bash
-claude plugin marketplace add kondolovskyi/urok-kit
+claude plugin marketplace add kondolovskiy/urok-kit
 claude plugin install urok-kit@urok-kit
 ```
 
 ### Codex
 
 ```bash
-codex plugin marketplace add kondolovskyi/urok-kit
+codex plugin marketplace add kondolovskiy/urok-kit
 ```
 
 Потім у Codex: `/plugins` → встановіть `urok-kit` і почніть нову сесію.
@@ -88,7 +88,7 @@ codex plugin marketplace add kondolovskyi/urok-kit
 ### Gemini CLI
 
 ```bash
-gemini extensions install https://github.com/kondolovskyi/urok-kit
+gemini extensions install https://github.com/kondolovskiy/urok-kit
 ```
 
 Оновлення: `gemini extensions update urok-kit`. Субагенти в Gemini CLI поки що попередня функція; якщо вони вимкнені, скіли виконують ролі агентів самі (див. нижче).
